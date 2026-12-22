@@ -21,9 +21,7 @@ set background=light
 set termguicolors
 colorscheme edge
 set noshowmode
-set guicursor=n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,a:blinkwait790-blinkoff430-blinkon250
-set fileencodings=ucs-bom,utf-8,cp936,gb18030,gbk,big5,euc-jp,euc-kr,latin1
-set whichwrap=b,s,h,l,<,>,~,[,]
+set whichwrap=b,s,<,>,~,[,]
 set number
 set cursorline
 set relativenumber
@@ -50,7 +48,7 @@ set pumblend=9
 set pumheight=9
 set tabclose=uselast
 
-nnoremap \a :set colorcolumn=<C-R>=empty(&cc) ? '125' : ''<CR><CR>
+nnoremap \a :setlocal colorcolumn=<C-R>=empty(&cc) ? '125' : ''<CR><CR>
 nnoremap \b :set background=<C-R>=&background == 'dark' ? 'light' : 'dark'<CR><CR>
 nnoremap \c :setlocal cursorline!<CR>
 nnoremap \d :<C-R>=&diff ? 'diffoff' : 'diffthis'<CR><CR>
@@ -60,9 +58,9 @@ nnoremap \l :setlocal list!<CR>
 nnoremap \n :setlocal number!<CR>
 nnoremap \r :setlocal relativenumber!<CR>
 nnoremap \s :setlocal spell!<CR>
-nnoremap \v :set <C-R>=(&virtualedit =~# 'all') ? 'virtualedit-=all' : 'virtualedit+=all'<CR><CR>
+nnoremap \v :setlocal <C-R>=(&virtualedit =~# 'all') ? 'virtualedit-=all' : 'virtualedit+=all'<CR><CR>
 nnoremap \w :setlocal wrap!<CR>
-nnoremap \x :set <C-R>=(&cursorline && &cursorcolumn) ? 'nocursorline nocursorcolumn' : 'cursorline cursorcolumn'<CR><CR>
+nnoremap \x :setlocal cursorcolumn!<CR>
 
 tnoremap <A-[> <C-\><C-n>
 tnoremap <expr> <A-;> '<C-\><C-n>"'.nr2char(getchar()).'pi'
@@ -164,7 +162,7 @@ require('outline').setup {providers = {priority = {'lsp', 'coc', 'markdown', 'no
 require('mini.ai').setup {}
 require('mini.align').setup {mappings = {start = 'gb', start_with_preview = 'gB'}}
 require('mini.diff').setup {options = {wrap_goto = true}}
-require('mini.files').setup {mappings = {go_in = '.', go_in_plus = 'g.', go_out = ',', go_out_plus = 'g,'}}
+require('mini.files').setup {mappings = {go_in = 'g;', go_in_plus = ';', go_out = 'g,', go_out_plus = ','}}
 require('mini.surround').setup {}
 require('neogen').setup {}
 EOF
